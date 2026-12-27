@@ -123,6 +123,10 @@ bun run prebuild:android
 cd android && ./gradlew app:assembleRelease
 ```
 
+Release builds are signed with the key named in `~/.gradle/gradle.properties` (`MADUES_UPLOAD_STORE_FILE`,
+`MADUES_UPLOAD_KEY_ALIAS`, `MADUES_UPLOAD_STORE_PASSWORD`, `MADUES_UPLOAD_KEY_PASSWORD`). Without them they
+fall back to the debug key, which is fine for testing but not for sharing.
+
 The file lands in `android/app/build/outputs/apk/release/`. Attach it to a GitHub release as
 **`maDues.apk`**: the website and the Download button link to `releases/latest/download/maDues.apk`.
 
